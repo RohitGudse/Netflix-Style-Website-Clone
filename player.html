@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch - StreamFlix</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./Netflix.css">
+</head>
+<body>
+    <!-- Back Button -->
+    <div style="position: fixed; top: 20px; left: 20px; z-index: 1000;">
+        <button class="btn btn-dark" onclick="window.history.back()">
+            <i class="fas fa-arrow-left me-2"></i>Back
+        </button>
+    </div>
+
+    <!-- Video Player -->
+    <div class="video-player-container">
+        <div class="video-player">
+            <video id="mainVideo" playsinline webkit-playsinline>
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <!-- Custom Video Controls -->
+        <div class="video-controls" id="videoControls">
+            <div class="progress-bar-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="control-buttons">
+                <div class="d-flex align-items-center gap-3">
+                    <button id="playPauseBtn" onclick="togglePlay()">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button onclick="skipTime(-10)">
+                        <i class="fas fa-backward"></i>
+                    </button>
+                    <button onclick="skipTime(10)">
+                        <i class="fas fa-forward"></i>
+                    </button>
+                    <div class="d-flex align-items-center gap-2">
+                        <button id="volumeBtn" onclick="toggleMute()">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <input type="range" min="0" max="100" value="100" id="volumeSlider" 
+                               style="width: 80px;" onchange="changeVolume(this.value)">
+                    </div>
+                    <span id="timeDisplay">0:00 / 0:00</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <button onclick="toggleSubtitles()">
+                        <i class="fas fa-closed-captioning"></i>
+                    </button>
+                    <button onclick="changeQuality()">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button id="fullscreenBtn" onclick="toggleFullscreen()">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Info -->
+    <div class="container" style="max-width: 1200px; margin-top: 2rem;">
+        <div class="row">
+            <div class="col-lg-8">
+                <h2>Stranger Things - Season 1</h2>
+                <div class="mb-3">
+                    <span class="badge bg-danger me-2">Episode 1: The Vanishing of Will Byers</span>
+                    <span class="badge bg-secondary me-2">2023</span>
+                    <span class="badge bg-secondary me-2">48 min</span>
+                    <span class="badge bg-secondary">4K Ultra HD</span>
+                </div>
+                <p class="lead mb-4">
+                    On his way home from a friend's house, young Will sees something terrifying. 
+                    Nearby, a sinister secret lurks in the depths of a government lab.
+                </p>
+
+                <!-- Episode List -->
+                <h4 class="mt-4 mb-3">Episodes</h4>
+                <div class="list-group">
+                    <div class="list-group-item bg-netflix-dark border-secondary d-flex gap-3 align-items-center" 
+                         style="cursor: pointer;" onclick="changeEpisode(1)">
+                        <img src="https://picsum.photos/150/90?random=1" alt="Episode" style="width: 150px; border-radius: 4px;">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">1. The Vanishing of Will Byers</h6>
+                                    <p class="mb-1 text-muted small">On his way home from a friend's house, young Will sees something terrifying.</p>
+                                </div>
+                                <span class="text-muted">48m</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item bg-netflix-dark border-secondary d-flex gap-3 align-items-center" 
+                         style="cursor: pointer;" onclick="changeEpisode(2)">
+                        <img src="https://picsum.photos/150/90?random=2" alt="Episode" style="width: 150px; border-radius: 4px;">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">2. The Weirdo on Maple Street</h6>
+                                    <p class="mb-1 text-muted small">Lucas, Mike and Dustin try to talk to the girl they found in the woods.</p>
+                                </div>
+                                <span class="text-muted">56m</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item bg-netflix-dark border-secondary d-flex gap-3 align-items-center" 
+                         style="cursor: pointer;" onclick="changeEpisode(3)">
+                        <img src="https://picsum.photos/150/90?random=3" alt="Episode" style="width: 150px; border-radius: 4px;">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">3. Holly, Jolly</h6>
+                                    <p class="mb-1 text-muted small">An increasingly concerned Nancy looks for Barb and finds out what Jonathan's been up to.</p>
+                                </div>
+                                <span class="text-muted">52m</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="bg-netflix-dark p-3 rounded mb-4">
+                    <h5 class="mb-3">Details</h5>
+                    <p><strong>Cast:</strong> Millie Bobby Brown, Finn Wolfhard, Gaten Matarazzo, Caleb McLaughlin</p>
+                    <p><strong>Genres:</strong> Sci-Fi, Horror, Drama, Mystery</p>
+                    <p><strong>This show is:</strong> Suspenseful, Exciting, Dark</p>
+                    <p><strong>Audio:</strong> English [Original], Spanish, French</p>
+                    <p><strong>Subtitles:</strong> English, Spanish, French, German</p>
+                </div>
+
+                <div class="bg-netflix-dark p-3 rounded">
+                    <h5 class="mb-3">More Like This</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex gap-2 align-items-center" style="cursor: pointer;">
+                            <img src="https://picsum.photos/100/150?random=10" alt="Similar" style="width: 80px; border-radius: 4px;">
+                            <div>
+                                <h6 class="mb-1">Dark</h6>
+                                <small class="text-muted">3 Seasons</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 align-items-center" style="cursor: pointer;">
+                            <img src="https://picsum.photos/100/150?random=11" alt="Similar" style="width: 80px; border-radius: 4px;">
+                            <div>
+                                <h6 class="mb-1">The OA</h6>
+                                <small class="text-muted">2 Seasons</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 align-items-center" style="cursor: pointer;">
+                            <img src="https://picsum.photos/100/150?random=12" alt="Similar" style="width: 80px; border-radius: 4px;">
+                            <div>
+                                <h6 class="mb-1">Locke & Key</h6>
+                                <small class="text-muted">3 Seasons</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="./main.js"></script>
+    <script src="./player.js"></script>
+</body>
+</html>

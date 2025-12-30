@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Watch Movies, Shows & Reels</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./Netflix.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">STREAMFLIX</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="./Netflix.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./browse.html">Browse</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./reels.html">Reels</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./player.html">player</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="search-box">
+                        <input type="text" class="form-control" placeholder="Search..." id="searchInput">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="position-relative">
+                        <i class="fas fa-bell" style="font-size: 1.5rem; cursor: pointer;" id="notificationIcon"></i>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                        <div class="notifications-dropdown" id="notificationsDropdown">
+                            <div class="notification-item unread">
+                                <img src="https://i.pravatar.cc/150?img=1" alt="User" class="notification-avatar">
+                                <div class="notification-content">
+                                    <p><strong>John Doe</strong> liked your reel</p>
+                                    <small>2 minutes ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <img src="https://i.pravatar.cc/150?img=2" alt="User" class="notification-avatar">
+                                <div class="notification-content">
+                                    <p><strong>Sarah Wilson</strong> started following you</p>
+                                    <small>1 hour ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <img src="https://i.pravatar.cc/150?img=3" alt="User" class="notification-avatar">
+                                <div class="notification-content">
+                                    <p><strong>Mike Ross</strong> commented on your post</p>
+                                    <small>3 hours ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Profile" class="profile-icon"
+                            data-bs-toggle="dropdown">
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a>
+                            </li>
+                            <li><a class="dropdown-item" href="admin.html"><i class="fas fa-cog me-2"></i>Admin
+                                    Dashboard</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="login.html"><i
+                                        class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <video class="hero-video" autoplay muted loop>
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in">Stranger Things</h1>
+            <div class="rating fade-in">
+                <span class="badge">98% Match</span>
+                <span class="badge">2023</span>
+                <span class="badge">3 Seasons</span>
+                <span class="badge">4K</span>
+            </div>
+            <p class="fade-in">When a young boy vanishes, a small town uncovers a mystery involving secret experiments,
+                terrifying supernatural forces, and one strange little girl.</p>
+            <div class="hero-buttons fade-in">
+                <button class="btn btn-play" onclick="window.location.href='player.html'">
+                    <i class="fas fa-play me-2"></i>Play
+                </button>
+                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#infoModal">
+                    <i class="fas fa-info-circle me-2"></i>More Info
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Now -->
+    <section class="content-row scroll-fade-in">
+        <h2>Trending Now</h2>
+        <div class="content-slider">
+            <button class="slider-btn prev" onclick="slideContent('trending', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="content-cards" id="trending">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            <button class="slider-btn next" onclick="slideContent('trending', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Popular on StreamFlix -->
+    <section class="content-row scroll-fade-in">
+        <h2>Popular on StreamFlix</h2>
+        <div class="content-slider">
+            <button class="slider-btn prev" onclick="slideContent('popular', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="content-cards" id="popular">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            <button class="slider-btn next" onclick="slideContent('popular', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- New Releases -->
+    <section class="content-row scroll-fade-in">
+        <h2>New Releases</h2>
+        <div class="content-slider">
+            <button class="slider-btn prev" onclick="slideContent('newReleases', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="content-cards" id="newReleases">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            <button class="slider-btn next" onclick="slideContent('newReleases', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Action Movies -->
+    <section class="content-row scroll-fade-in">
+        <h2>Action Movies</h2>
+        <div class="content-slider">
+            <button class="slider-btn prev" onclick="slideContent('action', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="content-cards" id="action">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            <button class="slider-btn next" onclick="slideContent('action', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Comedy Shows -->
+    <section class="content-row scroll-fade-in">
+        <h2>Comedy Shows</h2>
+        <div class="content-slider">
+            <button class="slider-btn prev" onclick="slideContent('comedy', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="content-cards" id="comedy">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            <button class="slider-btn next" onclick="slideContent('comedy', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Documentaries -->
+    <section class="content-row scroll-fade-in">
+        <h2>Award-Winning Documentaries</h2>
+        <div class="content-slider">
+            <button class="slider-btn prev" onclick="slideContent('documentaries', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="content-cards" id="documentaries">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            <button class="slider-btn next" onclick="slideContent('documentaries', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- More Info Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Stranger Things</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://picsum.photos/800/400?random=1" alt="Show" class="img-fluid mb-3 rounded">
+                    <p><strong>Cast:</strong> Millie Bobby Brown, Finn Wolfhard, Gaten Matarazzo</p>
+                    <p><strong>Genres:</strong> Sci-Fi, Horror, Drama</p>
+                    <p><strong>This show is:</strong> Suspenseful, Exciting</p>
+                    <p>When a young boy vanishes, a small town uncovers a mystery involving secret experiments,
+                        terrifying supernatural forces, and one strange little girl.</p>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-danger"><i class="fas fa-play me-2"></i>Play</button>
+                        <button class="btn btn-outline-light"><i class="fas fa-plus me-2"></i>My List</button>
+                        <button class="btn btn-outline-light"><i class="fas fa-thumbs-up me-2"></i>Like</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+</body>
+
+</html>

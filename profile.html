@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - StreamFlix</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./Netflix.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark scrolled">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">STREAMFLIX</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                 <li class="nav-item"><a class="nav-link active" href="./Netflix.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./browse.html">Browse</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./reels.html">Reels</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./player.html">player</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Profile" class="profile-icon"
+                            data-bs-toggle="dropdown">
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item active" href="profile.html"><i
+                                        class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="admin.html"><i class="fas fa-cog me-2"></i>Admin
+                                    Dashboard</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="login.html"><i
+                                        class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <section class="profile-header">
+        <div class="profile-info">
+            <img src="https://i.pravatar.cc/150?img=10" alt="Profile" class="profile-avatar-large">
+            <div>
+                <h2>John Doe</h2>
+                <p class="mb-2">@johndoe • Member since 2023</p>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <h3>156</h3>
+                        <p>Followers</p>
+                    </div>
+                    <div class="stat">
+                        <h3>89</h3>
+                        <p>Following</p>
+                    </div>
+                    <div class="stat">
+                        <h3>42</h3>
+                        <p>Posts</p>
+                    </div>
+                    <div class="stat">
+                        <h3>234</h3>
+                        <p>Watchlist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Tabs -->
+    <div class="container-fluid px-4">
+        <ul class="nav nav-tabs mb-4" id="profileTabs" style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#overview">Overview</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#watchHistory">Watch History</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#myList">My List</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#settings">Settings</a>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Overview Tab -->
+            <div class="tab-pane fade show active" id="overview">
+                <!-- Continue Watching -->
+                <section class="profile-section">
+                    <h3>Continue Watching</h3>
+                    <div class="content-cards">
+                        <div class="content-card" onclick="window.location.href='player.html'">
+                            <img src="https://picsum.photos/250/140?random=1" alt="Content">
+                            <div style="padding: 0.5rem;">
+                                <div
+                                    style="background: rgba(255,255,255,0.3); height: 3px; border-radius: 2px; margin-top: 0.5rem;">
+                                    <div style="background: var(--netflix-red); height: 100%; width: 45%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-card" onclick="window.location.href='player.html'">
+                            <img src="https://picsum.photos/250/140?random=2" alt="Content">
+                            <div style="padding: 0.5rem;">
+                                <div
+                                    style="background: rgba(255,255,255,0.3); height: 3px; border-radius: 2px; margin-top: 0.5rem;">
+                                    <div style="background: var(--netflix-red); height: 100%; width: 78%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-card" onclick="window.location.href='player.html'">
+                            <img src="https://picsum.photos/250/140?random=3" alt="Content">
+                            <div style="padding: 0.5rem;">
+                                <div
+                                    style="background: rgba(255,255,255,0.3); height: 3px; border-radius: 2px; margin-top: 0.5rem;">
+                                    <div style="background: var(--netflix-red); height: 100%; width: 23%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-card" onclick="window.location.href='player.html'">
+                            <img src="https://picsum.photos/250/140?random=4" alt="Content">
+                            <div style="padding: 0.5rem;">
+                                <div
+                                    style="background: rgba(255,255,255,0.3); height: 3px; border-radius: 2px; margin-top: 0.5rem;">
+                                    <div style="background: var(--netflix-red); height: 100%; width: 62%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recently Added to List -->
+                <section class="profile-section">
+                    <h3>My List</h3>
+                    <div class="content-cards">
+                        <div class="content-card">
+                            <img src="https://picsum.photos/250/140?random=5" alt="Content">
+                        </div>
+                        <div class="content-card">
+                            <img src="https://picsum.photos/250/140?random=6" alt="Content">
+                        </div>
+                        <div class="content-card">
+                            <img src="https://picsum.photos/250/140?random=7" alt="Content">
+                        </div>
+                        <div class="content-card">
+                            <img src="https://picsum.photos/250/140?random=8" alt="Content">
+                        </div>
+                        <div class="content-card">
+                            <img src="https://picsum.photos/250/140?random=9" alt="Content">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Watch History Tab -->
+            <div class="tab-pane fade" id="watchHistory">
+                <section class="profile-section">
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="bg-netflix-dark p-3 rounded">
+                                <img src="https://picsum.photos/400/225?random=1" alt="Content"
+                                    class="img-fluid rounded mb-2">
+                                <h6>Stranger Things</h6>
+                                <small class="text-muted">Watched 2 hours ago</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="bg-netflix-dark p-3 rounded">
+                                <img src="https://picsum.photos/400/225?random=2" alt="Content"
+                                    class="img-fluid rounded mb-2">
+                                <h6>The Witcher</h6>
+                                <small class="text-muted">Watched yesterday</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="bg-netflix-dark p-3 rounded">
+                                <img src="https://picsum.photos/400/225?random=3" alt="Content"
+                                    class="img-fluid rounded mb-2">
+                                <h6>Breaking Bad</h6>
+                                <small class="text-muted">Watched 3 days ago</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="bg-netflix-dark p-3 rounded">
+                                <img src="https://picsum.photos/400/225?random=4" alt="Content"
+                                    class="img-fluid rounded mb-2">
+                                <h6>Money Heist</h6>
+                                <small class="text-muted">Watched 1 week ago</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="bg-netflix-dark p-3 rounded">
+                                <img src="https://picsum.photos/400/225?random=5" alt="Content"
+                                    class="img-fluid rounded mb-2">
+                                <h6>Dark</h6>
+                                <small class="text-muted">Watched 1 week ago</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="bg-netflix-dark p-3 rounded">
+                                <img src="https://picsum.photos/400/225?random=6" alt="Content"
+                                    class="img-fluid rounded mb-2">
+                                <h6>Peaky Blinders</h6>
+                                <small class="text-muted">Watched 2 weeks ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- My List Tab -->
+            <div class="tab-pane fade" id="myList">
+                <section class="profile-section">
+                    <div class="browse-grid">
+                        <div class="browse-card">
+                            <img src="https://picsum.photos/200/300?random=10" alt="Content">
+                            <div class="browse-card-info">
+                                <h6>The Crown</h6>
+                                <small>Drama • 6 Seasons</small>
+                            </div>
+                        </div>
+                        <div class="browse-card">
+                            <img src="https://picsum.photos/200/300?random=11" alt="Content">
+                            <div class="browse-card-info">
+                                <h6>Ozark</h6>
+                                <small>Crime • 4 Seasons</small>
+                            </div>
+                        </div>
+                        <div class="browse-card">
+                            <img src="https://picsum.photos/200/300?random=12" alt="Content">
+                            <div class="browse-card-info">
+                                <h6>Narcos</h6>
+                                <small>Crime • 3 Seasons</small>
+                            </div>
+                        </div>
+                        <div class="browse-card">
+                            <img src="https://picsum.photos/200/300?random=13" alt="Content">
+                            <div class="browse-card-info">
+                                <h6>The Queen's Gambit</h6>
+                                <small>Drama • Limited Series</small>
+                            </div>
+                        </div>
+                        <div class="browse-card">
+                            <img src="https://picsum.photos/200/300?random=14" alt="Content">
+                            <div class="browse-card-info">
+                                <h6>Lucifer</h6>
+                                <small>Fantasy • 6 Seasons</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-pane fade" id="settings">
+                <section class="profile-section">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <!-- Profile Information -->
+                            <div class="bg-netflix-dark p-4 rounded mb-4">
+                                <h4 class="mb-3">Profile Information</h4>
+                                <form>
+                                    <div class="mb-3">
+                                        <label class="form-label">Username</label>
+                                        <input type="text" class="form-control" value="johndoe">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" value="john.doe@example.com">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Bio</label>
+                                        <textarea class="form-control"
+                                            rows="3">Movie enthusiast and binge-watcher 🎬</textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-danger">Save Changes</button>
+                                </form>
+                            </div>
+
+                            <!-- Choose Avatar -->
+                            <div class="bg-netflix-dark p-4 rounded mb-4">
+                                <h4 class="mb-3">Choose Avatar</h4>
+                                <div class="avatar-selector">
+                                    <div class="avatar-option selected">
+                                        <img src="https://i.pravatar.cc/150?img=10" alt="Avatar">
+                                    </div>
+                                    <div class="avatar-option">
+                                        <img src="https://i.pravatar.cc/150?img=11" alt="Avatar">
+                                    </div>
+                                    <div class="avatar-option">
+                                        <img src="https://i.pravatar.cc/150?img=12" alt="Avatar">
+                                    </div>
+                                    <div class="avatar-option">
+                                        <img src="https://i.pravatar.cc/150?img=13" alt="Avatar">
+                                    </div>
+                                    <div class="avatar-option">
+                                        <img src="https://i.pravatar.cc/150?img=14" alt="Avatar">
+                                    </div>
+                                    <div class="avatar-option">
+                                        <img src="https://i.pravatar.cc/150?img=15" alt="Avatar">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Preferences -->
+                            <div class="bg-netflix-dark p-4 rounded">
+                                <h4 class="mb-3">Preferences</h4>
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="autoplay" checked>
+                                    <label class="form-check-label" for="autoplay">Autoplay next episode</label>
+                                </div>
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="previews" checked>
+                                    <label class="form-check-label" for="previews">Autoplay previews</label>
+                                </div>
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="notifications" checked>
+                                    <label class="form-check-label" for="notifications">Email notifications</label>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Preferred Language</label>
+                                    <select class="form-select">
+                                        <option selected>English</option>
+                                        <option>Spanish</option>
+                                        <option>French</option>
+                                        <option>German</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="./main.js"></script>
+    <script src="./profile.js"></script>
+</body>
+
+</html>

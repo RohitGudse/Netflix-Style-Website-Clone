@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reels - StreamFlix</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./Netflix.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark scrolled">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">STREAMFLIX</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="reels.html">Reels</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">My List</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="search-box">
+                        <input type="text" class="form-control" placeholder="Search..." id="searchInput">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="position-relative">
+                        <i class="fas fa-bell" style="font-size: 1.5rem; cursor: pointer;" id="notificationIcon"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="dropdown">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Profile" class="profile-icon" data-bs-toggle="dropdown">
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="admin.html"><i class="fas fa-cog me-2"></i>Admin Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Social Feed -->
+    <div class="social-feed">
+        <!-- Create Post Section -->
+        <div class="bg-netflix-dark p-4 rounded mb-4">
+            <h5 class="mb-3">Create a Post</h5>
+            <div class="d-flex gap-3 mb-3">
+                <img src="https://i.pravatar.cc/150?img=10" alt="Your Avatar" class="post-avatar">
+                <textarea class="form-control" rows="3" placeholder="What's on your mind?" id="newPostContent"></textarea>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-light btn-sm" onclick="document.getElementById('imageUpload').click()">
+                        <i class="fas fa-image me-2"></i>Photo
+                    </button>
+                    <button class="btn btn-outline-light btn-sm" onclick="document.getElementById('videoUpload').click()">
+                        <i class="fas fa-video me-2"></i>Video
+                    </button>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    <input type="file" id="videoUpload" accept="video/*" style="display: none;">
+                </div>
+                <button class="btn btn-danger" onclick="createPost()">
+                    <i class="fas fa-paper-plane me-2"></i>Post
+                </button>
+            </div>
+        </div>
+
+        <!-- Feed Posts -->
+        <div id="feedContainer">
+            <!-- Post 1 - Video Reel -->
+            <div class="feed-post">
+                <div class="post-header">
+                    <img src="https://i.pravatar.cc/150?img=1" alt="User" class="post-avatar">
+                    <div class="post-user-info flex-grow-1">
+                        <h5>Sarah Wilson</h5>
+                        <small>2 hours ago</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-light" onclick="followUser(1)">
+                        <i class="fas fa-user-plus me-1"></i>Follow
+                    </button>
+                </div>
+                <div class="post-content">
+                    <p>Just finished watching this amazing series! Highly recommend 🎬✨</p>
+                </div>
+                <video class="post-video" controls playsinline webkit-playsinline>
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+                </video>
+                <div class="post-actions">
+                    <button onclick="toggleLike(this)">
+                        <i class="far fa-heart"></i>
+                        <span>1.2k</span>
+                    </button>
+                    <button onclick="toggleComments(1)">
+                        <i class="far fa-comment"></i>
+                        <span>89</span>
+                    </button>
+                    <button onclick="sharePost(1)">
+                        <i class="fas fa-share"></i>
+                        <span>34</span>
+                    </button>
+                    <button onclick="savePost(1)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="comments-section" id="comments-1" style="display: none;">
+                    <div class="comment">
+                        <img src="https://i.pravatar.cc/150?img=20" alt="User" class="comment-avatar">
+                        <div class="comment-content">
+                            <p><strong>Mike Ross</strong> I've been wanting to watch this! Thanks for the recommendation! 👍</p>
+                            <small class="text-muted">1 hour ago</small>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <img src="https://i.pravatar.cc/150?img=21" alt="User" class="comment-avatar">
+                        <div class="comment-content">
+                            <p><strong>Emily Chen</strong> Same here! Adding it to my watchlist now.</p>
+                            <small class="text-muted">45 minutes ago</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Your Avatar" class="comment-avatar">
+                        <input type="text" class="form-control" placeholder="Write a comment...">
+                        <button class="btn btn-danger btn-sm">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 2 - Image Post -->
+            <div class="feed-post">
+                <div class="post-header">
+                    <img src="https://i.pravatar.cc/150?img=2" alt="User" class="post-avatar">
+                    <div class="post-user-info flex-grow-1">
+                        <h5>John Smith</h5>
+                        <small>4 hours ago</small>
+                    </div>
+                    <button class="btn btn-sm btn-light">
+                        <i class="fas fa-check me-1"></i>Following
+                    </button>
+                </div>
+                <div class="post-content">
+                    <p>Movie night essentials! Who else is binge-watching this weekend? 🍿🎥</p>
+                </div>
+                <img src="https://picsum.photos/800/600?random=20" alt="Post" class="post-image">
+                <div class="post-actions">
+                    <button onclick="toggleLike(this)" class="liked">
+                        <i class="fas fa-heart"></i>
+                        <span>3.5k</span>
+                    </button>
+                    <button onclick="toggleComments(2)">
+                        <i class="far fa-comment"></i>
+                        <span>156</span>
+                    </button>
+                    <button onclick="sharePost(2)">
+                        <i class="fas fa-share"></i>
+                        <span>78</span>
+                    </button>
+                    <button onclick="savePost(2)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="comments-section" id="comments-2" style="display: none;">
+                    <div class="comment">
+                        <img src="https://i.pravatar.cc/150?img=22" alt="User" class="comment-avatar">
+                        <div class="comment-content">
+                            <p><strong>Alex Turner</strong> Count me in! What are you watching?</p>
+                            <small class="text-muted">3 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Your Avatar" class="comment-avatar">
+                        <input type="text" class="form-control" placeholder="Write a comment...">
+                        <button class="btn btn-danger btn-sm">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 3 - Video Reel -->
+            <div class="feed-post">
+                <div class="post-header">
+                    <img src="https://i.pravatar.cc/150?img=3" alt="User" class="post-avatar">
+                    <div class="post-user-info flex-grow-1">
+                        <h5>Emma Davis</h5>
+                        <small>6 hours ago</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-light" onclick="followUser(3)">
+                        <i class="fas fa-user-plus me-1"></i>Follow
+                    </button>
+                </div>
+                <div class="post-content">
+                    <p>Behind the scenes of my favorite show! 🎬 #StreamFlix #BehindTheScenes</p>
+                </div>
+                <video class="post-video" controls playsinline webkit-playsinline>
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                </video>
+                <div class="post-actions">
+                    <button onclick="toggleLike(this)">
+                        <i class="far fa-heart"></i>
+                        <span>892</span>
+                    </button>
+                    <button onclick="toggleComments(3)">
+                        <i class="far fa-comment"></i>
+                        <span>45</span>
+                    </button>
+                    <button onclick="sharePost(3)">
+                        <i class="fas fa-share"></i>
+                        <span>23</span>
+                    </button>
+                    <button onclick="savePost(3)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="comments-section" id="comments-3" style="display: none;">
+                    <div class="comment">
+                        <img src="https://i.pravatar.cc/150?img=23" alt="User" class="comment-avatar">
+                        <div class="comment-content">
+                            <p><strong>Lisa Anderson</strong> This is so cool! Love seeing the production side 😍</p>
+                            <small class="text-muted">5 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Your Avatar" class="comment-avatar">
+                        <input type="text" class="form-control" placeholder="Write a comment...">
+                        <button class="btn btn-danger btn-sm">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 4 - Text Post -->
+            <div class="feed-post">
+                <div class="post-header">
+                    <img src="https://i.pravatar.cc/150?img=4" alt="User" class="post-avatar">
+                    <div class="post-user-info flex-grow-1">
+                        <h5>David Miller</h5>
+                        <small>8 hours ago</small>
+                    </div>
+                    <button class="btn btn-sm btn-light">
+                        <i class="fas fa-check me-1"></i>Following
+                    </button>
+                </div>
+                <div class="post-content">
+                    <h6>My Top 5 Must-Watch Shows on StreamFlix:</h6>
+                    <ol>
+                        <li>Stranger Things - Nostalgic sci-fi perfection</li>
+                        <li>The Crown - Historical drama at its finest</li>
+                        <li>Breaking Bad - The greatest TV show ever</li>
+                        <li>Dark - Mind-bending time travel</li>
+                        <li>Money Heist - Thrilling heist action</li>
+                    </ol>
+                    <p>What's on your list? Drop your recommendations below! 👇</p>
+                </div>
+                <div class="post-actions">
+                    <button onclick="toggleLike(this)" class="liked">
+                        <i class="fas fa-heart"></i>
+                        <span>2.1k</span>
+                    </button>
+                    <button onclick="toggleComments(4)">
+                        <i class="far fa-comment"></i>
+                        <span>234</span>
+                    </button>
+                    <button onclick="sharePost(4)">
+                        <i class="fas fa-share"></i>
+                        <span>56</span>
+                    </button>
+                    <button onclick="savePost(4)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="comments-section" id="comments-4" style="display: none;">
+                    <div class="comment">
+                        <img src="https://i.pravatar.cc/150?img=24" alt="User" class="comment-avatar">
+                        <div class="comment-content">
+                            <p><strong>Rachel Green</strong> Great list! I'd add The Witcher and Ozark to mine!</p>
+                            <small class="text-muted">7 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <img src="https://i.pravatar.cc/150?img=25" alt="User" class="comment-avatar">
+                        <div class="comment-content">
+                            <p><strong>Tom Hardy</strong> Breaking Bad is legendary! Also check out Better Call Saul.</p>
+                            <small class="text-muted">6 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Your Avatar" class="comment-avatar">
+                        <input type="text" class="form-control" placeholder="Write a comment...">
+                        <button class="btn btn-danger btn-sm">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 5 - Image Post -->
+            <div class="feed-post">
+                <div class="post-header">
+                    <img src="https://i.pravatar.cc/150?img=5" alt="User" class="post-avatar">
+                    <div class="post-user-info flex-grow-1">
+                        <h5>Olivia Martinez</h5>
+                        <small>12 hours ago</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-light" onclick="followUser(5)">
+                        <i class="fas fa-user-plus me-1"></i>Follow
+                    </button>
+                </div>
+                <div class="post-content">
+                    <p>New episode tonight! Who else is excited? 🎉 #StreamFlix #NewRelease</p>
+                </div>
+                <img src="https://picsum.photos/800/600?random=21" alt="Post" class="post-image">
+                <div class="post-actions">
+                    <button onclick="toggleLike(this)">
+                        <i class="far fa-heart"></i>
+                        <span>1.8k</span>
+                    </button>
+                    <button onclick="toggleComments(5)">
+                        <i class="far fa-comment"></i>
+                        <span>102</span>
+                    </button>
+                    <button onclick="sharePost(5)">
+                        <i class="fas fa-share"></i>
+                        <span>41</span>
+                    </button>
+                    <button onclick="savePost(5)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="comments-section" id="comments-5" style="display: none;">
+                    <div class="comment">
+                        <img src="https://i.pravatar.cc/150?img=26" alt="User" class="comment-avatar">
+                        <div class="comment-content">
+                            <p><strong>Chris Evans</strong> Can't wait! Been counting down the days! ⏰</p>
+                            <small class="text-muted">10 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Your Avatar" class="comment-avatar">
+                        <input type="text" class="form-control" placeholder="Write a comment...">
+                        <button class="btn btn-danger btn-sm">Post</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load More -->
+        <div class="text-center my-4">
+            <button class="btn btn-outline-light btn-lg" onclick="loadMorePosts()">
+                <i class="fas fa-plus-circle me-2"></i>Load More Posts
+            </button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="./main.js"></script>
+    <script src="./reels.js"></script>
+</body>
+</html>

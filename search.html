@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - StreamFlix</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./Netflix.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark scrolled">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">STREAMFLIX</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reels.html">Reels</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">My List</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="search-box">
+                        <input type="text" class="form-control" placeholder="Search..." id="searchInput" value="stranger">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="position-relative">
+                        <i class="fas fa-bell" style="font-size: 1.5rem; cursor: pointer;"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="dropdown">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Profile" class="profile-icon" data-bs-toggle="dropdown">
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="admin.html"><i class="fas fa-cog me-2"></i>Admin Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Results Container -->
+    <div class="search-container">
+        <div class="search-header">
+            <h2>Search Results for "stranger"</h2>
+            <p class="text-muted">Found 24 results</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="btn active" onclick="filterSearchResults('all')">All</button>
+            <button class="btn" onclick="filterSearchResults('movies')">Movies</button>
+            <button class="btn" onclick="filterSearchResults('series')">TV Series</button>
+            <button class="btn" onclick="filterSearchResults('people')">People</button>
+        </div>
+
+        <!-- Search Results Grid -->
+        <div class="browse-grid" id="searchResults">
+            <div class="browse-card" data-category="series">
+                <img src="https://picsum.photos/200/300?random=30" alt="Stranger Things">
+                <div class="browse-card-info">
+                    <h6>Stranger Things</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">98% Match</span>
+                        <span class="badge bg-secondary">2023</span>
+                    </div>
+                    <small>Sci-Fi, Horror • 4 Seasons</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">When a young boy vanishes, a small town uncovers a mystery...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="movies">
+                <img src="https://picsum.photos/200/300?random=31" alt="The Stranger">
+                <div class="browse-card-info">
+                    <h6>The Stranger</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">85% Match</span>
+                        <span class="badge bg-secondary">2022</span>
+                    </div>
+                    <small>Thriller, Mystery • 1h 56m</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">A mysterious stranger arrives in a small town...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="movies">
+                <img src="https://picsum.photos/200/300?random=32" alt="Strange Days">
+                <div class="browse-card-info">
+                    <h6>Strange Days</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">78% Match</span>
+                        <span class="badge bg-secondary">2021</span>
+                    </div>
+                    <small>Sci-Fi, Action • 2h 5m</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">In a dystopian future, memories can be recorded...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="series">
+                <img src="https://picsum.photos/200/300?random=33" alt="Strangers From Hell">
+                <div class="browse-card-info">
+                    <h6>Strangers From Hell</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">92% Match</span>
+                        <span class="badge bg-secondary">2019</span>
+                    </div>
+                    <small>Horror, Thriller • 1 Season</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">A young man moves to Seoul and discovers his neighbors...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="movies">
+                <img src="https://picsum.photos/200/300?random=34" alt="Strange Brew">
+                <div class="browse-card-info">
+                    <h6>Strange Brew</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">70% Match</span>
+                        <span class="badge bg-secondary">2020</span>
+                    </div>
+                    <small>Comedy, Mystery • 1h 42m</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">Two brothers uncover a conspiracy at a brewery...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="series">
+                <img src="https://picsum.photos/200/300?random=35" alt="The Strange House">
+                <div class="browse-card-info">
+                    <h6>The Strange House</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">88% Match</span>
+                        <span class="badge bg-secondary">2023</span>
+                    </div>
+                    <small>Horror, Drama • 2 Seasons</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">A family moves into a house with a dark past...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="movies">
+                <img src="https://picsum.photos/200/300?random=36" alt="Doctor Strange">
+                <div class="browse-card-info">
+                    <h6>Doctor Strange</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">95% Match</span>
+                        <span class="badge bg-secondary">2016</span>
+                    </div>
+                    <small>Action, Fantasy • 1h 55m</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">A brilliant neurosurgeon discovers the world of magic...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="movies">
+                <img src="https://picsum.photos/200/300?random=37" alt="Perfect Strangers">
+                <div class="browse-card-info">
+                    <h6>Perfect Strangers</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">82% Match</span>
+                        <span class="badge bg-secondary">2018</span>
+                    </div>
+                    <small>Drama, Comedy • 1h 38m</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">Seven friends play a game that reveals their secrets...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="series">
+                <img src="https://picsum.photos/200/300?random=38" alt="Strange Angel">
+                <div class="browse-card-info">
+                    <h6>Strange Angel</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">75% Match</span>
+                        <span class="badge bg-secondary">2019</span>
+                    </div>
+                    <small>Drama, History • 2 Seasons</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">The life of rocket scientist Jack Parsons...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="movies">
+                <img src="https://picsum.photos/200/300?random=39" alt="Strangers on a Train">
+                <div class="browse-card-info">
+                    <h6>Strangers on a Train</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">90% Match</span>
+                        <span class="badge bg-secondary">1951</span>
+                    </div>
+                    <small>Thriller, Crime • 1h 41m</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">A psychotic stranger proposes a deadly exchange...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="series">
+                <img src="https://picsum.photos/200/300?random=40" alt="Stranger and Stranger">
+                <div class="browse-card-info">
+                    <h6>Stranger and Stranger</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">68% Match</span>
+                        <span class="badge bg-secondary">2022</span>
+                    </div>
+                    <small>Mystery, Drama • 1 Season</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">Two detectives investigate a series of strange events...</p>
+                </div>
+            </div>
+
+            <div class="browse-card" data-category="movies">
+                <img src="https://picsum.photos/200/300?random=41" alt="The Strangers">
+                <div class="browse-card-info">
+                    <h6>The Strangers</h6>
+                    <div class="mb-2">
+                        <span class="badge bg-danger me-1">87% Match</span>
+                        <span class="badge bg-secondary">2008</span>
+                    </div>
+                    <small>Horror, Thriller • 1h 26m</small>
+                    <p class="mt-2 mb-0" style="font-size: 0.85rem;">A couple is terrorized by masked strangers...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Results Message (Hidden by default) -->
+        <div id="noResults" style="display: none;" class="text-center my-5">
+            <i class="fas fa-search" style="font-size: 4rem; opacity: 0.3; margin-bottom: 1rem;"></i>
+            <h4>No results found</h4>
+            <p class="text-muted">Try different keywords or check your spelling</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="./main.js"></script>
+    <script src="./search.js"></script>
+</body>
+</html>

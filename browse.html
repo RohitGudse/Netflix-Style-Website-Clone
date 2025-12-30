@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse - StreamFlix</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./Netflix.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">STREAMFLIX</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                     <li class="nav-item"><a class="nav-link active" href="./Netflix.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./browse.html">Browse</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./reels.html">Reels</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./player.html">player</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="search-box">
+                        <input type="text" class="form-control" placeholder="Search..." id="searchInput">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="position-relative">
+                        <i class="fas fa-bell" style="font-size: 1.5rem; cursor: pointer;" id="notificationIcon"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="dropdown">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Profile" class="profile-icon" data-bs-toggle="dropdown">
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="admin.html"><i class="fas fa-cog me-2"></i>Admin Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Browse Container -->
+    <div class="search-container">
+        <div class="search-header">
+            <h2>Browse All</h2>
+            <p class="text-muted">Explore our vast collection of movies, shows, and documentaries</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="btn active" onclick="filterContent('all')">All</button>
+            <button class="btn" onclick="filterContent('movies')">Movies</button>
+            <button class="btn" onclick="filterContent('series')">TV Series</button>
+            <button class="btn" onclick="filterContent('documentaries')">Documentaries</button>
+            <button class="btn" onclick="filterContent('action')">Action</button>
+            <button class="btn" onclick="filterContent('comedy')">Comedy</button>
+            <button class="btn" onclick="filterContent('drama')">Drama</button>
+            <button class="btn" onclick="filterContent('horror')">Horror</button>
+            <button class="btn" onclick="filterContent('sci-fi')">Sci-Fi</button>
+            <button class="btn" onclick="filterContent('romance')">Romance</button>
+        </div>
+
+        <!-- Browse Grid -->
+        <div class="browse-grid" id="browseGrid">
+            <!-- Will be populated by JavaScript -->
+        </div>
+
+        <!-- Load More Button -->
+        <div class="text-center mt-4 mb-5">
+            <button class="btn btn-danger btn-lg" onclick="loadMoreContent()">
+                <i class="fas fa-plus-circle me-2"></i>Load More
+            </button>
+        </div>
+    </div>
+
+    <!-- Content Detail Modal -->
+    <div class="modal fade" id="contentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Content Title</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalImage" src="" alt="Content" class="img-fluid mb-3 rounded">
+                    <div class="mb-3">
+                        <span class="badge bg-danger me-2" id="modalMatch">95% Match</span>
+                        <span class="badge bg-secondary me-2" id="modalYear">2023</span>
+                        <span class="badge bg-secondary me-2" id="modalDuration">2h 15m</span>
+                        <span class="badge bg-secondary" id="modalQuality">4K</span>
+                    </div>
+                    <p id="modalDescription">Description will be loaded here...</p>
+                    <p><strong>Cast:</strong> <span id="modalCast">Cast members...</span></p>
+                    <p><strong>Genres:</strong> <span id="modalGenres">Genres...</span></p>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-danger" onclick="window.location.href='player.html'">
+                            <i class="fas fa-play me-2"></i>Play
+                        </button>
+                        <button class="btn btn-outline-light" onclick="addToList()">
+                            <i class="fas fa-plus me-2"></i>My List
+                        </button>
+                        <button class="btn btn-outline-light" onclick="likeContent()">
+                            <i class="fas fa-thumbs-up me-2"></i>Like
+                        </button>
+                        <button class="btn btn-outline-light" onclick="shareContent()">
+                            <i class="fas fa-share me-2"></i>Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="./main.js"></script>
+    <script src="./browse.js"></script>
+</body>
+</html>
